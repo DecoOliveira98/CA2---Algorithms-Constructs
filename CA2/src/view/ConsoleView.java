@@ -43,4 +43,10 @@ public class ConsoleView {
             number++;
         }
     }
+
+    // Method to ask the user for a name and return it
+    public String askName(String prompt) {
+        System.out.println(prompt);
+        return scanner.nextLine().trim();
+    }
 }

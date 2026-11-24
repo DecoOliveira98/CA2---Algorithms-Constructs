@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import util.RecursiveSorter;
+import util.RecursiveSearcher;
 
 public class EmployeeModel {
     /* Model for managing employee data */
@@ -16,12 +17,16 @@ public class EmployeeModel {
     // Valid options, filled while reading the file
     private List<String> managerTypes = new ArrayList<>();
     private List<String> departments = new ArrayList<>();
+    // Binary search only works if the list is sorted
+    private boolean sorted = false;
 
     // Reads the file. Returns how many invalid lines were skipped.
     public int loadFromFile(String filename) throws IOException {
+
         employees.clear();
         managerTypes.clear();
         departments.clear();
+        sorted = false;
         int skipped = 0;
 
         BufferedReader reader = new BufferedReader(new FileReader(filename));
@@ -88,11 +93,24 @@ public class EmployeeModel {
     // Sorts all employees alphabetically with recursive merge sort
     public void sort() {
         employees = RecursiveSorter.mergeSort(employees);
+        sorted = true;
     }
 
     // Returns the first n employees of the list
     public List<Employee> getFirst(int n) {
         int end = Math.min(n, employees.size());
         return new ArrayList<>(employees.subList(0, end));
+    }
+
+    // Searches by name. Sorts first if the list is not sorted yet.
+    public Employee search(String name) {
+        if (!sorted) {
+            sort();
+        }
+        int index = RecursiveSearcher.binarySearch(employees, name);
+        if (index == -1) {
+            return null;
+        }
+        return employees.get(index);
     }
 }
