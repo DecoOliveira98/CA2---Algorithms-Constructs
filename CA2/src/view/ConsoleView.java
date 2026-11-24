@@ -2,6 +2,8 @@ package view;
 
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.List;
+import model.Employee;
 
 public class ConsoleView {
     // Scanner for reading user input from the console
@@ -30,6 +32,15 @@ public class ConsoleView {
             return MenuOption.fromCode(Integer.parseInt(input));
         } catch (NumberFormatException e) {
             return Optional.empty();
+        }
+    }
+
+    public void showEmployees(String title, List<Employee> list) {
+        System.out.println(title);
+        int number = 1;
+        for (Employee e : list) {
+            System.out.println(number + ". " + e);
+            number++;
         }
     }
 }

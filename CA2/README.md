@@ -8,7 +8,7 @@ searches them, accepts new records and builds an employee hierarchy as a binary 
 
 | Menu option             | What it does                                                                         | Technique        | Status |
 | ----------------------- | ------------------------------------------------------------------------------------ | ---------------- | ------ |
-| 1. SORT                 | Sorts all employees alphabetically and shows the first 20                            | Recursive sort   | To do  |
+| 1. SORT                 | Sorts all employees alphabetically and shows the first 20                            | Recursive sort   | Done   |
 | 2. SEARCH               | Finds a person by name and shows Manager Type and Department                         | Recursive search | To do  |
 | 3. ADD RECORDS          | Adds a new employee (name, manager type, department) with validation                 | Input validation | To do  |
 | 4. Create a binary tree | Builds the hierarchy with level-order insertion, shows levels, height and node count | Binary tree      | To do  |
