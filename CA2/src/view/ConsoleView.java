@@ -49,4 +49,32 @@ public class ConsoleView {
         System.out.println(prompt);
         return scanner.nextLine().trim();
     }
+
+    public Optional<String> askManagerType(List<String> options) {
+        System.out.println("Choose Manager Type:");
+        return askFromList(options);
+    }
+
+    public Optional<String> askDepartment(List<String> options) {
+        System.out.println("Choose Department:");
+        return askFromList(options);
+    }
+
+    // Shows a numbered list and returns the chosen option, or empty if the input is
+    // invalid
+    private Optional<String> askFromList(List<String> options) {
+        for (int i = 0; i < options.size(); i++) {
+            System.out.println((i + 1) + ". " + options.get(i));
+        }
+        String input = scanner.nextLine().trim();
+        try {
+            int number = Integer.parseInt(input);
+            if (number >= 1 && number <= options.size()) {
+                return Optional.of(options.get(number - 1));
+            }
+        } catch (NumberFormatException e) {
+            // not a number: falls through to the "invalid" result below
+        }
+        return Optional.empty();
+    }
 }

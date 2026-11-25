@@ -1,18 +1,19 @@
 package controller;
 
 import java.io.IOException;
-import java.util.Optional;
+import java.util.*;
 
 import model.Employee;
 import model.EmployeeModel;
 import view.ConsoleView;
 import view.MenuOption;
-import model.Employee;
 
 public class AppController {
 
     private EmployeeModel model;
     private ConsoleView view;
+    // Keeps the records added during this run, to display them
+    private List<Employee> addedRecords = new ArrayList<>();
 
     public AppController(EmployeeModel model, ConsoleView view) {
         this.model = model;
@@ -39,7 +40,7 @@ public class AppController {
                     handleSearch();
                     break;
                 case ADD_RECORDS:
-                    view.showMessage("ADD RECORDS selected");
+                    handleAdd();
                     break;
                 case CREATE_BINARY_TREE:
                     view.showMessage("Create a binary tree selected");
@@ -95,5 +96,36 @@ public class AppController {
             view.showMessage("Manager Type: " + found.getManagerType());
             view.showMessage("Department: " + found.getDepartment());
         }
+    }
+
+    // Handles adding a new employee with validation
+    private void handleAdd() {
+        view.showMessage("ADD RECORDS selected");
+
+        String name = view.askName("Enter the new employee's name:");
+        // Only letters, spaces, dots, apostrophes and hyphens are allowed
+        if (name.isEmpty() || !name.matches("[\\p{L} .'-]+")) {
+            view.showMessage("Invalid name. Use letters only. Record not added.");
+            return;
+        }
+
+        Optional<String> managerType = view.askManagerType(model.getManagerTypes());
+        if (managerType.isEmpty() || !model.isValidManagerType(managerType.get())) {
+            view.showMessage("Invalid Manager Type. Record not added.");
+            return;
+        }
+
+        Optional<String> department = view.askDepartment(model.getDepartments());
+        if (department.isEmpty() || !model.isValidDepartment(department.get())) {
+            view.showMessage("Department does not exist. Record not added.");
+            return;
+        }
+
+        Employee employee = new Employee(name, managerType.get(), department.get());
+        model.add(employee);
+        addedRecords.add(employee);
+
+        view.showMessage("Record added successfully.");
+        view.showEmployees("Newly added records:", addedRecords);
     }
 }

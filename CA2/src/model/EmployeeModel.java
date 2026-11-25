@@ -113,4 +113,10 @@ public class EmployeeModel {
         }
         return employees.get(index);
     }
+
+    // Adds a new employee. The list is no longer sorted after this.
+    public void add(Employee employee) {
+        employees.add(employee);
+        sorted = false;
+    }
 }
