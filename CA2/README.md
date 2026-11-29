@@ -11,7 +11,7 @@ searches them, accepts new records and builds an employee hierarchy as a binary 
 | 1. SORT                 | Sorts all employees alphabetically and shows the first 20                            | Recursive sort   | Done   |
 | 2. SEARCH               | Finds a person by name and shows Manager Type and Department                         | Recursive search | Done   |
 | 3. ADD RECORDS          | Adds a new employee (name, manager type, department) with validation                 | Input validation | Done   |
-| 4. Create a binary tree | Builds the hierarchy with level-order insertion, shows levels, height and node count | Binary tree      | To do  |
+| 4. Create a binary tree | Builds the hierarchy with level-order insertion, shows levels, height and node count | Binary tree      | Done   |
 | 5. EXIT                 | Closes the program                                                                   | Enum menu        | Done   |
 
 The menu is built from the `MenuOption` **enum**, so the options are defined in one place.
