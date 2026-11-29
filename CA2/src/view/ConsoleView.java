@@ -77,4 +77,18 @@ public class ConsoleView {
         }
         return Optional.empty();
     }
+
+    public void showTree(List<List<Employee>> levels, int height, int nodeCount) {
+        System.out.println("Employee hierarchy (level-order traversal):");
+        int levelNumber = 1;
+        for (List<Employee> level : levels) {
+            System.out.println("Level " + levelNumber + ":");
+            for (Employee e : level) {
+                System.out.println("   " + e);
+            }
+            levelNumber++;
+        }
+        System.out.println("Tree height (levels): " + height);
+        System.out.println("Total node count: " + nodeCount);
+    }
 }

@@ -119,4 +119,13 @@ public class EmployeeModel {
         employees.add(employee);
         sorted = false;
     }
+
+    // Builds the hierarchy tree from all employees using level-order insertion
+    public EmployeeTree buildTree() {
+        EmployeeTree tree = new EmployeeTree();
+        for (Employee e : employees) {
+            tree.insert(e);
+        }
+        return tree;
+    }
 }

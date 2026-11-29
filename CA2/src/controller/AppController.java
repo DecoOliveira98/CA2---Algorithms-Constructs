@@ -5,6 +5,7 @@ import java.util.*;
 
 import model.Employee;
 import model.EmployeeModel;
+import model.EmployeeTree;
 import view.ConsoleView;
 import view.MenuOption;
 
@@ -43,7 +44,7 @@ public class AppController {
                     handleAdd();
                     break;
                 case CREATE_BINARY_TREE:
-                    view.showMessage("Create a binary tree selected");
+                    handleTree();
                     break;
                 case EXIT:
                     view.showMessage("Goodbye!");
@@ -127,5 +128,18 @@ public class AppController {
 
         view.showMessage("Record added successfully.");
         view.showEmployees("Newly added records:", addedRecords);
+    }
+
+    // Handles the binary tree functionality
+    private void handleTree() {
+        view.showMessage("Create a binary tree selected");
+
+        if (model.size() < 20) {
+            view.showMessage("At least 20 records are needed (found " + model.size() + ").");
+            return;
+        }
+
+        EmployeeTree tree = model.buildTree();
+        view.showTree(tree.levelOrder(), tree.height(), tree.size());
     }
 }
